@@ -38,6 +38,11 @@ def main():
             if asteroid.collision_check(player):
                 print("Game over!")
                 sys.exit()
+        for asteroid in asteroids:
+            for bullet in shots:
+                if bullet.collision_check(asteroid):
+                    bullet.kill()
+                    asteroid.kill()
         for drawable_object in drawable:
             drawable_object.draw(screen)
         pygame.display.flip()
