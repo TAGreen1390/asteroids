@@ -39,7 +39,10 @@ class Player(CircleShape):
         
     
     def update(self, dt):
-        self.shoot_timer -= dt
+        if self.shoot_timer > 0:
+            self.shoot_timer -= dt
+        if self.shoot_timer < 0:
+            self.shoot_timer = 0
         keys = pygame.key.get_pressed()
 
         if keys[pygame.K_a]:
